@@ -1,46 +1,478 @@
+# POLÍTICA DE PRIVACIDAD DE SUNSIN CONTROL EMPRESARIAL
 
-## Política de Privacidad de Sunsin Control
-**Fecha de última actualización:** Diciembre de 2026
-**Identificador del paquete:** com.sunsin.control.empresarial
-La presente Política de Privacidad establece cómo **Sunsin Control Empresarial** (en sus modos de operación **Pulpería / Minorista**, **Mayorista / Distribuidora** o **Doble / Empresarial**) y su ecosistema complementario (**Sunsin Notificaciones**) recopilan, utilizan, almacenan y protegen la información de los usuarios que descargan, instalan o utilizan la aplicación en dispositivos Android o plataformas compatibles.
-Para nosotros es fundamental garantizar la transparencia sobre el manejo de tus datos comerciales y personales. Al instalar o utilizar nuestra aplicación, aceptas las prácticas descritas en esta política.
-### 1. Información que Recopilamos y Gestionamos
-Para el funcionamiento, la seguridad y la gestión comercial del sistema, la aplicación recopila y procesa la siguiente información:
- * **Datos de Registro del Propietario o Negocio:** Nombre o razón social, número de teléfono de contacto, ubicación (ciudad/región), modelo del dispositivo (opcional) y datos de identificación según el tipo de documento seleccionado (cédula de identidad, número RUC o correo electrónico). Estos datos son proporcionados de forma voluntaria durante el registro inicial.
- * **Identificador Único del Dispositivo (device_id):** Un código generado internamente por la aplicación (por ejemplo, con formato SUN-XXXX-XXXX) para vincular el dispositivo con su periodo de prueba o licencia, restaurar cuentas y prevenir accesos no autorizados.
- * **Datos de Inventario, Costos y Divisas:** Registros de productos o medicamentos, cantidades/stock, presentaciones y unidades (unidad, docena, quintal, saco/fardo/caja, farmacia entero o caja/blíster/pastillas), costos de compra, IVA (15%), márgenes base, rotación, fechas de vencimiento y configuraciones de divisas de 3 niveles (Córdoba nicaragüense NIO - C$ como semilla, moneda predeterminada opcional y monedas secundarias).
- * **Datos de Facturación y Tickets:** Registros de ventas/facturas (condición al contado o a crédito), nombre del cliente o negocio (opcional), artículos facturados, totales y descuento de stock.
-### 2. Cómo Almacenamos tus Datos (Local, Destinos Configurables y Nube)
-La arquitectura de **Sunsin Control Empresarial** prioriza la operación local y el control del usuario sobre sus datos:
- * **Almacenamiento Local Principal (IndexedDB / localStorage):** Los productos, facturas, preferencias de idioma y configuraciones de la aplicación se almacenan localmente en el dispositivo para garantizar rapidez y funcionamiento continuo incluso sin conexión permanente a internet.
- * **Destinos y Sincronización Configurables por el Usuario:** Según el destino seleccionado en el módulo de *Almacenamiento y Servidor*, los datos de productos pueden gestionarse o respaldarse de forma local en la memoria del teléfono, en **memoria MicroSD / almacenamiento externo**, en **nube** (por ejemplo, Google Drive, OneDrive o enlace webhook configurado por el usuario) o en un **servidor propio / API del negocio** (con URL y token opcionales definidos por el administrador del negocio).
- * **Infraestructura en la Nube (Supabase):** La plataforma **Supabase** se utiliza para el registro y validación de dispositivos/licencias, comprobación de estados de vigencia, control de seguridad de accesos y gestión de la cola de mensajes o alertas pendientes del ecosistema (mensajes_pendientes).
-### 3. Uso de la Información
-La información recopilada o procesada se utiliza estrictamente para:
- * **Gestión de Licencias y Seguridad:** Validar periodos de prueba o suscripciones/licencias activas según el alcance contratado (PULPERIAS, DISTRIBUIDORAS o DUAL), restaurar IDs registrados y proteger el acceso frente a clonaciones o usos no autorizados.
- * **Operación Comercial y Facturación:** Calcular precios sugeridos, controlar existencias, registrar ventas al contado o a crédito y generar resúmenes o tickets de venta.
- * **Sincronización y Alertas de Vencimiento:** Coordinar avisos entre **Sunsin Control Empresarial** y **Sunsin Notificaciones** mediante el device_id, y evaluar fechas de vencimiento para mostrar alertas en pantalla o enviar reportes opcionales.
-### 4. Compartir Información con Terceros y Uso de WhatsApp
-**Sunsin Control Empresarial** no vende, comercializa, alquila ni cede con fines publicitarios tus datos personales ni tu información de inventario o facturación a terceros.
-Los únicos servicios o canales externos involucrados cuando se utilizan las funciones correspondientes son:
- * **Infraestructura de Servidor (Supabase):** Utilizada bajo protocolos de red para la gestión de dispositivos, licencias y mensajes pendientes del ecosistema.
- * **Destinos Externos Configurados por el Usuario:** Si configuras almacenamiento en memoria MicroSD, un webhook/servicio en la nube o un servidor/API propio, los datos enviados o guardados quedan sujetos a las políticas y seguridad de dichos destinos o servidores.
- * **WhatsApp (Alertas y Tickets Opcionales):**
-   * Si guardas un canal de WhatsApp para alertas de vencimiento o reportes, dicho número se guarda localmente en tu dispositivo (localStorage) hasta que decidas borrarlo o cambiarlo.
-   * Para el envío de **tickets de facturación por WhatsApp**, el número de teléfono del destinatario ingresado al momento de enviar el ticket se utiliza únicamente para abrir o disparar ese envío y **no se almacena** como canal de alertas del negocio. La transmisión a través de WhatsApp se rige por las políticas y condiciones de WhatsApp.
-### 5. Seguridad de los Datos y Responsabilidad del Usuario
-Aplicamos controles técnicos en la aplicación (como validación de llaves de activación, control de alcance por licencia y cifrado/ofuscación de parámetros sensibles en el código cliente).
-Dado que los datos comerciales residen principalmente en el entorno del usuario (almacenamiento local, microSD, nube o servidor propio), el propietario o administrador del negocio es responsable de:
- * Mantener la seguridad física y el acceso restringido del dispositivo.
- * Conservar de forma segura su device_id y sus llaves de activación ante desinstalaciones, borrado de datos del navegador/app o cambios de equipo.
- * Verificar la exactitud de sus precios, tasas de cambio, créditos y obligaciones fiscales locales.
-### 6. Permisos del Dispositivo (Android)
-Para funcionar correctamente en Android, la aplicación y su ecosistema pueden requerir o utilizar permisos como:
- * **Internet y Estado de Red:** Necesarios para validar licencias en línea, sincronizar estados con Supabase o interactuar con servicios/APIs configurados.
- * **Notificaciones (POST_NOTIFICATIONS y servicios en segundo plano):** Necesarios en versiones recientes de Android para mostrar alertas oportunas sobre productos próximos a vencer o vencidos y comunicar avisos con **Sunsin Notificaciones**.
- * **Almacenamiento / Archivos (según configuración o versión de Android):** Requerido únicamente si se utiliza almacenamiento externo/MicroSD o funciones del sistema vinculadas a archivos.
-### 7. Cambios a esta Política de Privacidad
-Nos reservamos el derecho de actualizar o modificar esta Política de Privacidad en cualquier momento para reflejar mejoras técnicas, cambios normativos o nuevas funciones de **Sunsin Control Empresarial**. Cualquier cambio relevante será comunicado mediante actualizaciones de la aplicación. El uso continuado de la aplicación tras la publicación de cambios implica la aceptación de la política actualizada.
-### 8. Contacto
-Si tienes preguntas, solicitudes relacionadas con licencias o consultas sobre esta Política de Privacidad para **Sunsin Control Empresarial** (com.sunsin.control.empresarial), puedes escribir directamente a:
- * **Correo oficial de contacto y licencias:** sunsinchristopher55@gmail.com
+**Fecha de última actualización:** 28 de diciembre de 2026  
+**Aplicación:** Sunsin Control (Inventario inteligente)  
+**Desarrollador:** Sunsin Software & Enterprise  
+**Identificador del paquete:** `com.sunsin.control.empresarial`
+
+## 1. Introducción
+
+La presente Política de Privacidad establece cómo Sunsin Control Empresarial, en sus modalidades de operación Pulpería / Minorista, Mayorista / Distribuidora y Doble / Empresarial, recopila, utiliza, almacena y procesa la información necesaria para proporcionar sus funcionalidades.
+
+Esta política también contempla las funciones complementarias del ecosistema Sunsin, incluyendo Sunsin Notificaciones.
+
+Sunsin Control es una herramienta destinada a la administración comercial, inventarios, productos, costos, precios, divisas, facturación y control de licencias.
+
+Nuestra arquitectura diferencia entre los datos utilizados para identificar al propietario y administrar su licencia, y los datos comerciales que el usuario introduce y administra dentro de la aplicación.
+
+El usuario conserva la posibilidad de decidir dónde desea almacenar su información comercial, de acuerdo con las opciones disponibles en la aplicación.
+
+Nuestro compromiso es ofrecer transparencia sobre el funcionamiento del sistema y el tratamiento de la información.
+
+## 2. Información recopilada y procesada
+
+Para proporcionar las funciones de registro, identificación, administración de licencias y funcionamiento comercial, Sunsin Control puede procesar las siguientes categorías de información.
+
+### 2.1. Datos de registro del propietario o negocio
+
+Durante el registro inicial, la aplicación solicita información proporcionada voluntariamente por el propietario o administrador:
+
+- Nombre del propietario o nombre comercial del negocio.
+- Número telefónico de contacto.
+- Tipo y número de documento de identificación, como cédula, RUC o correo electrónico, según la opción seleccionada.
+- Ubicación general, como ciudad o región.
+- Modelo del dispositivo, cuando se proporciona.
+
+Estos datos se utilizan principalmente para generar el identificador único del dispositivo y establecer el registro correspondiente para la administración de licencias.
+
+### 2.2. Identificador único del dispositivo (device_id)
+
+Sunsin Control genera un identificador único denominado `device_id`, que puede presentar un formato como:
+
+**SUN-XXXX-XXXX**
+
+Este identificador se genera utilizando información proporcionada durante el registro, específicamente el nombre, el documento de identificación y el número telefónico.
+
+La aplicación utiliza este identificador para:
+
+- Reconocer dispositivos registrados.
+- Vincular un dispositivo con su registro de licencia.
+- Validar periodos de prueba y licencias.
+- Recuperar información de registro.
+- Restaurar licencias existentes.
+- Facilitar determinadas comunicaciones entre Sunsin Control y Sunsin Notificaciones.
+
+El identificador permite localizar el registro correspondiente en la infraestructura de licencias.
+
+### 2.3. Información de licencias
+
+Para administrar el acceso a las funcionalidades de Sunsin Control, se procesa información relacionada con las licencias, incluyendo:
+
+- Identificador del dispositivo.
+- Tipo de licencia.
+- Fecha de vencimiento, cuando corresponda.
+- Estado de vigencia.
+- Alcance de la licencia contratada.
+- Información necesaria para reconocer y restaurar el registro.
+
+Esta información permite distinguir entre licencias de prueba, temporales y perpetuas, según corresponda.
+
+## 3. Funcionamiento de Supabase y administración de licencias
+
+Sunsin Control utiliza Supabase como infraestructura tecnológica para la administración de dispositivos, registros de licencias y determinadas comunicaciones del ecosistema Sunsin.
+
+Es importante aclarar que Supabase no constituye el sistema de almacenamiento general de inventarios, facturas, productos, monedas o registros comerciales de los negocios.
+
+### 3.1. Registro inicial del dispositivo
+
+Cuando un usuario realiza su registro:
+
+1. Introduce sus datos de identificación.
+2. La aplicación genera el `device_id` utilizando el nombre, documento y teléfono proporcionados.
+3. Se crea la información correspondiente al registro del dispositivo y su licencia.
+4. La aplicación envía a Supabase los datos asociados al identificador.
+
+El registro de licencia puede contener:
+
+- Nombre del propietario.
+- Número telefónico.
+- Documento de identificación.
+- Device ID.
+- Modelo del dispositivo.
+- Ubicación general.
+- Tipo de licencia.
+- Fecha de vencimiento.
+- Estado de la licencia.
+- Alcance de la aplicación.
+
+Esta información se conserva para identificar el registro y permitir la administración de la licencia correspondiente.
+
+### 3.2. Recuperación y restauración de licencias
+
+Cuando el usuario necesita recuperar su identificador o restaurar su licencia, la aplicación puede consultar Supabase utilizando el `device_id` correspondiente.
+
+Si existe un registro asociado:
+
+1. Supabase localiza el dispositivo registrado.
+2. Recupera la información almacenada en ese registro.
+3. Devuelve a Sunsin Control los datos asociados al identificador.
+4. La aplicación restaura la información del propietario, el dispositivo y la licencia.
+
+La información recuperada puede incluir el propio `device_id`, nombre, teléfono, documento, ubicación, modelo del dispositivo, tipo de licencia, vencimiento y alcance contratado.
+
+Esta operación permite recuperar el registro sin tener que introducir nuevamente todos los datos iniciales.
+
+### 3.3. Finalidad de Supabase
+
+La utilización de Supabase tiene como finalidad principal:
+
+- Administrar registros de dispositivos.
+- Gestionar licencias.
+- Validar estados de activación.
+- Facilitar la recuperación de identificadores.
+- Mantener la información necesaria para la continuidad del servicio.
+- Gestionar mensajes pendientes relacionados con solicitudes de licencia y notificaciones del ecosistema.
+
+**Supabase no se utiliza como repositorio general de los inventarios, facturas, precios, monedas o bases de datos comerciales de los clientes.**
+
+### 3.4. Mensajes y notificaciones pendientes
+
+El ecosistema Sunsin utiliza una estructura denominada `mensajes_pendientes` para determinadas comunicaciones.
+
+Esta estructura puede almacenar información como:
+
+- Identificador del dispositivo destinatario.
+- Título del mensaje.
+- Contenido de la notificación.
+- Tipo de comunicación.
+- Estado del mensaje.
+
+Puede utilizarse para gestionar solicitudes de licencia y notificaciones entre las aplicaciones del ecosistema.
+
+Estos mensajes se procesan con la finalidad de facilitar las comunicaciones correspondientes.
+
+## 4. Información comercial y funcionamiento del almacenamiento
+
+Sunsin Control Empresarial está diseñado para que el propietario o administrador tenga control sobre el almacenamiento de su información comercial.
+
+Los datos comerciales se administran de forma independiente del registro de licencias de Supabase.
+
+### 4.1. Información de productos e inventarios
+
+Durante el uso de la aplicación, el usuario puede introducir información como:
+
+- Nombre y descripción del producto.
+- Categoría y presentación.
+- Cantidades y existencias.
+- Unidades de medida.
+- Costos de adquisición.
+- Precios de venta.
+- Márgenes comerciales.
+- Información de rotación.
+- Fechas de vencimiento.
+- Configuraciones de presentación y cantidades.
+
+Dependiendo de las funciones utilizadas, también pueden existir datos asociados a la comunicación por WhatsApp.
+
+Esta información se utiliza para administrar los productos, calcular precios, controlar existencias y generar alertas.
+
+### 4.2. Almacenamiento local
+
+Sunsin Control utiliza tecnologías como IndexedDB y localStorage para conservar información directamente en el entorno local de la aplicación.
+
+Entre los datos que pueden almacenarse localmente se encuentran:
+
+- Productos e inventarios.
+- Facturas.
+- Configuraciones de monedas.
+- Preferencias de idioma.
+- Configuraciones comerciales.
+- Información del dispositivo.
+- Preferencias de almacenamiento.
+- Números telefónicos configurados para determinadas notificaciones.
+
+Este almacenamiento permite utilizar las funcionalidades correspondientes sin depender de una conexión permanente a Internet.
+
+### 4.3. Destinos de almacenamiento configurables
+
+La aplicación incorpora opciones para configurar el destino de almacenamiento de los productos.
+
+Según las opciones disponibles en la versión utilizada, pueden contemplarse:
+
+- Almacenamiento local del dispositivo.
+- Opciones de almacenamiento externo.
+- Servicios de nube mediante endpoints o webhooks configurados.
+- Servidores privados o API empresariales.
+
+Cuando se selecciona un destino externo, la aplicación puede enviar información de los productos a la dirección configurada por el usuario.
+
+En el caso de los servidores propios, el administrador puede introducir una URL de endpoint y un token de autorización opcional.
+
+El usuario es responsable de seleccionar y configurar correctamente el destino elegido.
+
+### 4.4. Responsabilidad sobre los destinos externos
+
+Cuando el usuario decide utilizar servicios externos, servidores privados o endpoints de terceros, la información enviada queda sujeta también a las condiciones de privacidad y seguridad de esos servicios.
+
+Sunsin Software & Enterprise no administra los servidores privados de sus clientes ni controla las políticas de conservación de información de los proveedores externos.
+
+El propietario o administrador del negocio debe verificar que el destino seleccionado sea seguro y adecuado para la información que desea almacenar.
+
+## 5. Información de facturación y clientes
+
+Sunsin Control incorpora funcionalidades para registrar ventas, generar facturas y descontar existencias del inventario.
+
+Cuando el usuario utiliza estas funciones, puede introducir información como:
+
+- Nombre del cliente o negocio.
+- Productos adquiridos.
+- Cantidades facturadas.
+- Subtotales.
+- Total de la operación.
+- Condición de pago.
+- Fecha de la transacción.
+
+La aplicación contempla operaciones al contado y a crédito.
+
+Los registros de facturación se almacenan en el almacén local de facturas de IndexedDB.
+
+La información de los clientes se utiliza para las operaciones comerciales que el propietario o administrador realiza mediante la aplicación.
+
+**Es importante aclarar que la función de facturación registra y organiza las ventas realizadas por el negocio del usuario. No significa que Sunsin Control cobre el dinero de esas ventas ni que procese los pagos de los clientes del negocio.**
+
+La aplicación no debe interpretarse como una pasarela de pagos o una plataforma de procesamiento de transacciones monetarias.
+
+**Sunsin Control no utiliza las facturas ni los nombres de los clientes para comercializar bases de datos, crear perfiles publicitarios o vender información personal.**
+
+El usuario es responsable de administrar legítimamente los datos de sus propios clientes.
+
+## 6. Solicitudes de licencia y pagos externos
+
+Sunsin Control dispone de una funcionalidad que permite al usuario solicitar una licencia desde la propia aplicación.
+
+Esta función tiene como finalidad iniciar una solicitud de licencia y transmitirla para que pueda ser atendida por el desarrollador o el canal de administración correspondiente.
+
+### 6.1. Solicitud de licencia desde la aplicación
+
+Cuando el usuario utiliza esta opción, realiza una solicitud relacionada con la licencia que desea adquirir.
+
+La solicitud no representa por sí misma una compra completada, una activación de pago ni una transacción económica.
+
+Su finalidad es comunicar el interés del usuario en obtener una licencia y permitir que el desarrollador pueda responder a la solicitud.
+
+### 6.2. Información para completar la compra
+
+Después de recibir la solicitud, el desarrollador podrá responder al usuario y proporcionarle la información correspondiente para continuar con el proceso de adquisición de la licencia.
+
+Esa respuesta puede incluir los detalles de la licencia solicitada, las condiciones aplicables y la información necesaria para realizar el pago mediante un medio externo.
+
+Por tanto, **la compra y el pago de la licencia se realizan fuera de Sunsin Control**, siguiendo las indicaciones y los medios de pago que se comuniquen al usuario al responder su solicitud.
+
+### 6.3. La aplicación no procesa el pago de las licencias
+
+Sunsin Control no realiza directamente el cobro de las licencias desde la función de solicitud.
+
+En particular:
+
+- La aplicación permite enviar una solicitud de licencia.
+- La solicitud no constituye un pago.
+- El usuario recibe posteriormente la información necesaria para continuar con la adquisición.
+- El pago se realiza externamente, fuera de la aplicación.
+- La aplicación no actúa como intermediaria de procesamiento de tarjetas bancarias, transferencias o billeteras digitales dentro de ese proceso.
+
+Los datos financieros que el usuario pudiera proporcionar al utilizar un medio de pago externo estarán sujetos a las condiciones y políticas de privacidad del proveedor o canal de pago correspondiente.
+
+**La función de solicitud de licencia no debe confundirse con una tienda integrada ni con un sistema de compras dentro de la aplicación.**
+
+## 7. Impuestos e IVA
+
+Sunsin Control incorpora una funcionalidad específica relacionada con el IVA, pero no constituye un sistema de administración tributaria.
+
+La aplicación contempla una opción para que el usuario indique si desea incorporar un **IVA del 15 % al costo de adquisición de un producto**.
+
+Cuando esta opción está activada, el sistema multiplica el costo convertido a córdobas por 1.15 y utiliza el resultado como parte del cálculo del precio sugerido de venta.
+
+Esta funcionalidad tiene como finalidad ayudar a determinar el costo utilizado en los cálculos comerciales.
+
+Es importante aclarar que:
+
+- El IVA del 15 % es el único impuesto contemplado en esta función.
+- Su aplicación es opcional y depende de la selección del usuario.
+- No existe un módulo general para configurar múltiples impuestos.
+- La aplicación no realiza declaraciones tributarias.
+- No administra obligaciones fiscales.
+- No sustituye un sistema de contabilidad o facturación fiscal autorizado.
+- No determina automáticamente las obligaciones tributarias particulares de cada negocio.
+
+El propietario o administrador es responsable de verificar la aplicación correcta del IVA y el cumplimiento de las disposiciones fiscales que correspondan a su actividad comercial.
+
+## 8. Gestión de monedas y divisas
+
+Sunsin Control incorpora un sistema de administración de monedas de tres niveles.
+
+### Nivel 1: Moneda semilla
+
+La moneda base del sistema es el Córdoba nicaragüense:
+
+**NIO - C$**
+
+### Nivel 2: Moneda predeterminada
+
+El usuario puede registrar opcionalmente una moneda predeterminada y establecer su equivalencia respecto al Córdoba nicaragüense.
+
+### Nivel 3: Monedas secundarias
+
+El usuario puede registrar monedas adicionales y establecer sus equivalencias respecto a la moneda predeterminada.
+
+Estas configuraciones permiten:
+
+- Registrar costos en diferentes monedas.
+- Convertir valores comerciales.
+- Mostrar equivalencias.
+- Calcular precios sugeridos.
+- Consultar valores en monedas alternativas.
+
+Los nombres de las monedas y las tasas de conversión son introducidos y administrados por el usuario.
+
+La aplicación no garantiza que las tasas introducidas correspondan a cotizaciones oficiales o actualizadas automáticamente.
+
+La información de monedas se administra mediante las configuraciones locales de la aplicación y no constituye parte del registro de licencias de Supabase.
+
+## 9. Uso de WhatsApp y comunicaciones externas
+
+Sunsin Control puede facilitar determinadas comunicaciones mediante WhatsApp.
+
+### 9.1. Número de WhatsApp del negocio
+
+El usuario puede configurar un número telefónico para utilizarlo en notificaciones, reportes y comunicaciones relacionadas con los productos.
+
+Este número puede almacenarse localmente mediante localStorage.
+
+La aplicación permite consultar y eliminar el número guardado mediante las opciones correspondientes.
+
+### 9.2. Números asociados a productos
+
+La información de determinados productos puede incluir un número de WhatsApp asociado para facilitar las comunicaciones relacionadas con ese producto.
+
+Cuando se utiliza un destino externo para almacenar productos, este campo puede formar parte de la información enviada al endpoint o servidor configurado.
+
+### 9.3. Envío de tickets
+
+La aplicación permite preparar tickets de facturación para compartirlos mediante WhatsApp.
+
+El usuario puede iniciar la acción de envío utilizando las funciones correspondientes.
+
+La comunicación posterior se realiza mediante WhatsApp y está sujeta a sus propias condiciones de servicio y política de privacidad.
+
+Sunsin Control no controla las prácticas de tratamiento de información de WhatsApp.
+
+## 10. Seguridad de la información
+
+Sunsin Control incorpora mecanismos técnicos destinados a proteger el funcionamiento de la aplicación y administrar el acceso mediante licencias.
+
+Entre las funciones de seguridad se encuentran:
+
+- Identificación de dispositivos.
+- Validación de licencias.
+- Comprobación de estados de vigencia.
+- Control del alcance de las licencias.
+- Validación de llaves de activación.
+- Protección de determinados parámetros técnicos.
+
+La información almacenada localmente depende también de las medidas de seguridad del dispositivo utilizado.
+
+Cuando el usuario utiliza servidores externos, servicios de nube o almacenamiento propio, la seguridad depende adicionalmente de las configuraciones y medidas implementadas en esos entornos.
+
+Recomendamos:
+
+- Mantener protegido el dispositivo.
+- No compartir identificadores y llaves de activación innecesariamente.
+- Utilizar contraseñas seguras en los servidores propios.
+- Restringir el acceso a la información comercial.
+- Mantener copias de respaldo.
+- Verificar las condiciones de seguridad de los servicios externos.
+
+Aunque se aplican mecanismos de protección, ningún sistema informático puede garantizar una seguridad absoluta.
+
+## 11. Permisos del dispositivo Android
+
+Dependiendo de la versión de Android y las funcionalidades utilizadas, Sunsin Control puede utilizar permisos como los siguientes:
+
+**Internet y estado de conexión:**
+
+Permiten validar licencias, comunicarse con Supabase y utilizar endpoints o servicios externos configurados.
+
+**Notificaciones:**
+
+Permiten mostrar alertas relacionadas con productos próximos a vencer, productos vencidos y comunicaciones del ecosistema Sunsin.
+
+**Almacenamiento y archivos:**
+
+Pueden utilizarse para las funciones correspondientes de gestión de archivos y almacenamiento externo, dependiendo de las capacidades de la versión instalada.
+
+Los permisos se utilizan para proporcionar las funcionalidades correspondientes de la aplicación.
+
+## 12. Conservación y eliminación de información
+
+La información almacenada localmente permanece en el dispositivo mientras no sea eliminada por el usuario o mediante operaciones de mantenimiento del sistema.
+
+El borrado de datos de la aplicación, la limpieza del almacenamiento del navegador o la desinstalación pueden ocasionar la pérdida de información comercial y configuraciones locales.
+
+Los registros almacenados en Supabase se conservan para las finalidades de administración de dispositivos, licencias y comunicaciones del ecosistema.
+
+Los usuarios que necesiten realizar una solicitud relacionada con sus datos personales pueden comunicarse con el desarrollador mediante el correo oficial.
+
+Las solicitudes pueden incluir:
+
+- Consulta sobre los datos registrados.
+- Solicitud de acceso a información personal.
+- Corrección de información incorrecta.
+- Solicitud de eliminación de datos personales, cuando corresponda.
+- Consultas sobre la conservación de registros de licencias.
+
+Para proteger la información, el desarrollador podrá solicitar datos suficientes para verificar la identidad o titularidad del registro antes de atender determinadas solicitudes.
+
+La eliminación de información almacenada en un servidor externo configurado por el cliente debe gestionarse también con el administrador o proveedor correspondiente.
+
+## 13. Servicios de terceros
+
+Para proporcionar determinadas funcionalidades, Sunsin Control puede utilizar servicios tecnológicos externos.
+
+Entre ellos se encuentran:
+
+**Supabase:** infraestructura utilizada para registros de dispositivos, administración de licencias y mensajes pendientes.
+
+**Servicios de nube y servidores externos:** utilizados cuando el usuario configura voluntariamente un endpoint, webhook o servidor propio.
+
+**WhatsApp:** utilizado como canal externo para compartir tickets y comunicaciones.
+
+**Proveedores externos de pago:** cuando el usuario decide completar el pago de una licencia mediante un medio externo proporcionado en respuesta a su solicitud, el tratamiento de los datos de pago corresponde al proveedor o canal utilizado.
+
+Cada proveedor externo tiene sus propias condiciones de servicio y políticas de privacidad.
+
+Sunsin Software & Enterprise no controla las políticas de tratamiento de información de dichos proveedores.
+
+## 14. Privacidad de menores de edad
+
+Sunsin Control Empresarial es una herramienta destinada a la administración comercial y empresarial.
+
+No está diseñada específicamente para recopilar información personal de menores de edad ni para crear perfiles publicitarios de menores.
+
+## 15. Modificaciones de esta Política de Privacidad
+
+Esta Política de Privacidad puede actualizarse cuando se incorporen nuevas funcionalidades, se modifique la arquitectura técnica de la aplicación o cambien las obligaciones legales aplicables.
+
+Las modificaciones relevantes podrán comunicarse mediante actualizaciones de la aplicación o los canales de comunicación disponibles.
+
+La versión vigente estará disponible mediante el enlace público correspondiente a esta Política de Privacidad.
+
+## 16. Contacto oficial y solicitudes de privacidad
+
+Para consultas relacionadas con la privacidad, el tratamiento de información personal, la administración de licencias o la seguridad de Sunsin Control, puedes comunicarte directamente con el desarrollador.
+
+**Desarrollador:** Sunsin Software & Enterprise.
+
+**Aplicación:** Sunsin Control (Inventario inteligente).
+
+**Identificador del paquete:** `com.sunsin.control.empresarial`.
+
+**Correo oficial de contacto y privacidad:**
+
+sunsinchristopher55@gmail.com
+
+Las solicitudes relacionadas con información personal y registros de licencias serán atendidas mediante este canal.
+
+---
+
+**Sunsin Software & Enterprise**  
+© 2026. Todos los derechos reservados.
